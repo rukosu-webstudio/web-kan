@@ -1,0 +1,32 @@
+{
+  "name": "SHORT DE ENTRENAMIENTO ",
+  "slug": "SHORT-ROJO-01",
+  "price": 185,
+  "tag": "GIMNASIO, CARRERA ",
+  "category": "HOMBRE ",
+  "color": "ROJO",
+  "size": [
+    "S",
+    "M",
+    "L"
+  ],
+  "featured": true,
+  "active": true,
+  "description": "Una prenda desarrollada para ofrecer libertad de movimiento y comodidad durante el entrenamiento. Su diseño combina una silueta deportiva con materiales ligeros que permiten mayor facilidad de movimiento en cada sesión.\n\nSu tejido elástico proporciona una sensación fresca y agradable al contacto con la piel, mientras que su acabado de secado rápido ayuda a conservar la comodidad durante el uso. Incorpora una cintura elástica con cordón ajustable para un ajuste personalizado, además de detalles reflectantes en la parte posterior que aportan visibilidad en condiciones de poca luz.\n\nCada elemento responde a un diseño funcional, pensado para acompañar diferentes tipos de entrenamiento sin dejar de lado una estética limpia y deportiva.",
+  "img": "/public/products/s1.jpeg",
+  "gallery": [
+    "/public/products/s2.jpeg",
+    "/public/products/DSC05032.jpg.jpeg",
+    "/public/products/DSC05030.jpg.jpeg",
+    "/public/products/DSC05029.jpg.jpeg",
+    "/public/products/DSC05026.jpg.jpeg",
+    "/public/products/DSC05028.jpg.jpeg",
+    "/public/products/DSC05031.jpg.jpeg",
+    "/public/products/DSC05027.jpg.jpeg",
+    "/public/products/DSC05038.jpg.jpeg",
+    "/public/products/DSC05040.jpg.jpeg",
+    "/public/products/DSC05042.jpg.jpeg",
+    "/public/products/DSC05039.jpg.jpeg",
+    "/public/products/DSC05025.jpg.jpeg"
+  ]
+}
