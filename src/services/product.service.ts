@@ -10,7 +10,7 @@ const PUBLIC_PATH_REGEX = /^(\/)?public/;
 // biome-ignore lint/suspicious/useAwait: getAllProducts returns a Promise to maintain call site compatibility
 export const getAllProducts = async (): Promise<IProductCard[]> => {
   try {
-    const files = import.meta.glob("../content/products/*.md", {
+    const files = import.meta.glob("../content/products/*.json", {
       query: "?raw",
       import: "default",
       eager: true,
@@ -49,7 +49,7 @@ export const getProductBySlug = async (
   slug: string
 ): Promise<IProduct | null> => {
   try {
-    const files = import.meta.glob("../content/products/*.md", {
+    const files = import.meta.glob("../content/products/*.json", {
       query: "?raw",
       import: "default",
       eager: true,

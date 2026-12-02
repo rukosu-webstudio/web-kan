@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { FilterGroup } from "@/services/filter.service";
+import {
+  type FilterGroup,
+  matchesCategory,
+  normalizeCategory,
+} from "@/services/filter.service";
 import type { IProductCard } from "@/types/pages-cms";
 import ProductCard from "../section-components/productCard";
 import SelectCategory from "../section-components/SelectCategory";
@@ -49,7 +53,7 @@ export const ProductsSection = ({
       const group = filterGroups.find((g) => g.title === "Categorias");
       if (group) {
         const matchedItem = group.items.find(
-          (item) => item.toLowerCase() === categoryParam.toLowerCase()
+          (item) => normalizeCategory(item) === normalizeCategory(categoryParam)
         );
         if (matchedItem) {
           handleFilterChange("Categorias", matchedItem);
@@ -75,9 +79,7 @@ export const ProductsSection = ({
           const valToMatch = selectedValue.toLowerCase();
 
           if (title === "Categorias") {
-            return product.category?.some(
-              (c) => c.toLowerCase() === valToMatch
-            );
+            return matchesCategory(product.category, valToMatch);
           }
 
           if (title === "Etiquetas") {

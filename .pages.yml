@@ -155,6 +155,7 @@ content:
     type: collection
     path: src/content/products
     format: json
+    extension: json
     icon: shopping-bag
     fields:
       - name: name

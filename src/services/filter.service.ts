@@ -1,6 +1,41 @@
 import type { IProductCard } from "@/types/pages-cms";
 
 /**
+ * Equivalent category names written from the CMS, mapped to a canonical value.
+ * Lets editors type "Hombre" or "Men" without breaking the section filters.
+ */
+const CATEGORY_ALIASES: Record<string, string> = {
+  hombre: "men",
+  hombres: "men",
+  men: "men",
+  mujer: "women",
+  mujeres: "women",
+  women: "women",
+};
+
+/**
+ * Reduces a category to its canonical form (trimmed, lowercase, de-aliased).
+ */
+export const normalizeCategory = (value: string): string => {
+  const normalized = value.trim().toLowerCase();
+  return CATEGORY_ALIASES[normalized] ?? normalized;
+};
+
+/**
+ * Checks whether a product's categories include the target one,
+ * ignoring case, surrounding spaces and language variants.
+ */
+export const matchesCategory = (
+  categories: string[] | undefined,
+  target: string
+): boolean => {
+  const normalizedTarget = normalizeCategory(target);
+  return (
+    categories?.some((c) => normalizeCategory(c) === normalizedTarget) ?? false
+  );
+};
+
+/**
  * Normalizes a string by trimming and converting to lowercase,
  * then capitalizes the first letter for consistent display.
  */
@@ -16,7 +51,8 @@ export const formatFilterLabel = (label: string): string => {
  * Extracts unique, formatted values from a collection of strings or arrays of strings.
  */
 export const getUniqueFilters = (
-  values: (string | string[] | undefined)[]
+  values: (string | string[] | undefined)[],
+  normalize: (value: string) => string = (v) => v.trim().toLowerCase()
 ): string[] => {
   const uniqueSet = new Set<string>();
 
@@ -27,15 +63,17 @@ export const getUniqueFilters = (
 
     if (Array.isArray(value)) {
       for (const v of value) {
-        uniqueSet.add(v.trim().toLowerCase());
+        uniqueSet.add(normalize(v));
       }
     } else {
       // Split by comma in case the string contains multiple values
       for (const v of value.split(",")) {
-        uniqueSet.add(v.trim().toLowerCase());
+        uniqueSet.add(normalize(v));
       }
     }
   }
+
+  uniqueSet.delete("");
 
   const sortedValues = Array.from(uniqueSet).sort().map(formatFilterLabel);
 
@@ -58,7 +96,10 @@ export const getProductFilterGroups = (
   return [
     {
       title: "Categorias",
-      items: getUniqueFilters(activeProducts.map((p) => p.category)),
+      items: getUniqueFilters(
+        activeProducts.map((p) => p.category),
+        normalizeCategory
+      ),
     },
     {
       title: "Etiquetas",

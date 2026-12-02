@@ -8,6 +8,7 @@ import TwoCollumnsSection from "@/components/sections/two-collumns-section.astro
 import { ROUTE } from "@/config/routes";
 import BaseLayout from "@/layouts/base-layout.astro";
 import { getCovers } from "@/services/cover.service";
+import { matchesCategory } from "@/services/filter.service";
 import { getGallery } from "@/services/gallery.service";
 import { getAllProducts } from "@/services/product.service";
 
@@ -17,10 +18,10 @@ const gallery = await getGallery();
 
 const featuredProducts = allProducts.filter((p) => p.featured === true);
 const women = allProducts
-  .filter((p) => p.category?.some((c) => c.toLowerCase() === "women"))
+  .filter((p) => matchesCategory(p.category, "women"))
   .slice(0, 4);
 const men = allProducts
-  .filter((p) => p.category?.some((c) => c.toLowerCase() === "men"))
+  .filter((p) => matchesCategory(p.category, "men"))
   .slice(0, 4);
 ---
 
