@@ -4,7 +4,7 @@ import ProductGallery from "@/components/section-components/product-gallery.astr
 import ProductHeaderInfo from "@/components/section-components/product-header-info.astro";
 import { BUSINESS_CONFIG } from "@/config/business";
 import BaseLayout from "@/layouts/base-layout.astro";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, getDiscount } from "@/lib/utils";
 import { getProductBySlug } from "@/services/product.service";
 
 const { slug } = Astro.params;
@@ -22,6 +22,10 @@ if (!product) {
 // Image paths are already cleaned in the service
 const cover = product.img;
 const gallery = product.gallery || [];
+const sale = getDiscount(product.price, product.discount);
+const priceLabel = sale
+  ? `${formatPrice(sale.finalPrice)} (-${sale.percent}%, antes ${formatPrice(product.price)})`
+  : formatPrice(product.price);
 ---
 
 <BaseLayout
@@ -42,6 +46,7 @@ const gallery = product.gallery || [];
             name={product.name}
             tag={product.tag}
             price={product.price}
+            discount={product.discount}
           />
         </div>
 
@@ -62,6 +67,7 @@ const gallery = product.gallery || [];
                 name={product.name}
                 tag={product.tag}
                 price={product.price}
+                discount={product.discount}
               />
               {product.color && (
                   <div class="w-full flex flex-col gap-1 uppercase">
@@ -107,7 +113,7 @@ const gallery = product.gallery || [];
                   target="_blank"
                   rel="noopener noreferrer"
                   data-name={product.name}
-                  data-price={formatPrice(product.price)}
+                  data-price={priceLabel}
                   data-category={product.tag || product.category || ""}
                   data-whatsapp={`${BUSINESS_CONFIG.whatsapp.ext}${BUSINESS_CONFIG.whatsapp.number}`}
                 >

@@ -1,11 +1,12 @@
 // biome-ignore lint/style/useFilenamingConvention: Component filenames are PascalCase
 import { ROUTE } from "@/config/routes";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, getDiscount } from "@/lib/utils";
 import type { IProductCard } from "@/types/pages-cms";
 
 export const ProductCard = ({
   name,
   price,
+  discount,
   tag,
   img,
   gallery,
@@ -13,6 +14,7 @@ export const ProductCard = ({
   slug,
 }: IProductCard) => {
   const hoverImage = gallery && gallery.length > 0 ? gallery[0] : img;
+  const sale = getDiscount(price, discount);
 
   return (
     <a
@@ -37,6 +39,11 @@ export const ProductCard = ({
               width={400}
             />
           )}
+          {sale && (
+            <p className="absolute bottom-2 left-2 z-20 bg-black px-2 py-1 font-medium font-mozilla text-white text-xs">
+              {sale.percent}% OFF
+            </p>
+          )}
         </div>
       </div>
       <div className="flex h-full w-full flex-col justify-between gap-2.5">
@@ -44,9 +51,17 @@ export const ProductCard = ({
           <p className="line-clamp-3 w-full font-light uppercase sm:mr-2">
             {name}
           </p>
-          <p className="min-w-fit text-end font-medium font-mozilla text-website-orange">
-            {formatPrice(price)}
-          </p>
+          <div className="min-w-fit text-end font-medium font-mozilla">
+            <p className="text-website-orange">
+              {formatPrice(sale ? sale.finalPrice : price)}
+            </p>
+            {sale && (
+              <p className="text-neutral-600 text-xs line-through md:text-sm">
+                <span className="sr-only">Precio anterior: </span>
+                {formatPrice(price)}
+              </p>
+            )}
+          </div>
         </div>
         <div className="relative w-full font-medium font-mozilla text-xs uppercase md:text-sm">
           <p className="w-full">{tag}</p>

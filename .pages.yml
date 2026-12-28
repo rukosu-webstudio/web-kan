@@ -170,9 +170,17 @@ content:
         required: true
       - name: price
         label: Precio
-        description: "Ej.  250"
+        description: "Precio normal, sin descuento. Ej.  250"
         type: number
         required: true
+      - name: discount
+        label: Descuento (%)
+        description: "Solo el número, sin el signo %. Ej. 20 = 20% de descuento. Vacío o 0 = sin descuento"
+        type: number
+        required: false
+        options:
+          min: 0
+          max: 99
       - name: tag
         label: Etiqueta (Badge)
         type: string

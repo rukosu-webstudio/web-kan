@@ -18,6 +18,27 @@ export function getCurrentPath(url: URL, level = 0) {
   return paths[level];
 }
 
+/**
+ * Applies a percentage discount to a price.
+ * Returns null when there is no valid discount (empty, 0 or out of range).
+ */
+export function getDiscount(
+  price: number | string,
+  discount?: number | string | null
+): { finalPrice: number; percent: number } | null {
+  const numericPrice = Number(price);
+  const percent = Number(discount);
+
+  if (!(numericPrice > 0 && percent > 0 && percent < 100)) {
+    return null;
+  }
+
+  return {
+    finalPrice: Math.round(numericPrice * (100 - percent)) / 100,
+    percent,
+  };
+}
+
 export function formatPrice(price: number | string): string {
   const numericPrice =
     typeof price === "string" ? Number.parseFloat(price) : price;

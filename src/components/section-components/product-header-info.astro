@@ -1,17 +1,21 @@
 ---
-import { cls11, formatPrice } from "@/lib/utils";
+import { cls11, formatPrice, getDiscount } from "@/lib/utils";
 
 const {
   name,
   tag,
   price,
+  discount,
   class: className,
 } = Astro.props as {
   class?: string;
   name: string;
   tag?: string;
   price: number;
+  discount?: number | null;
 };
+
+const sale = getDiscount(price, discount);
 ---
 
 <div class={cls11("w-full flex flex-col gap-6", className)}>
@@ -21,9 +25,22 @@ const {
       </p>
     )}
   <h1 class="w-full text-4xl font-mozilla font-light uppercase">{name}</h1>
-  <p
-    class="w-full text-website-orange text-2xl font-mozilla font-medium uppercase"
+  <div
+    class="w-full flex flex-wrap items-center gap-x-4 gap-y-2 font-mozilla font-medium uppercase"
   >
-    {formatPrice(price)}
-  </p>
+    <p class="text-website-orange text-2xl">
+      {formatPrice(sale ? sale.finalPrice : price)}
+    </p>
+    {sale && (
+        <>
+        <p class="text-neutral-600 text-lg line-through">
+          <span class="sr-only">Precio anterior:</span>
+          {formatPrice(price)}
+        </p>
+        <p class="bg-black text-white text-sm px-2 py-1">
+          {sale.percent}% OFF
+        </p>
+        </>
+      )}
+  </div>
 </div>

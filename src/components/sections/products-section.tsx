@@ -149,6 +149,7 @@ export const ProductsSection = ({
               <div className="grid w-full grid-cols-2 gap-6 md:gap-8 lg:grid-cols-3 xl:grid-cols-4 xl:gap-10">
                 {filteredProducts.map((product) => (
                   <ProductCard
+                    discount={product.discount}
                     gallery={product.gallery}
                     img={product.img}
                     key={product.slug}

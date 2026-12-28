@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice } from "../src/lib/utils";
+import { formatPrice, getDiscount } from "../src/lib/utils";
 
 describe("formatPrice", () => {
   it("should format price correctly", () => {
@@ -17,5 +17,18 @@ describe("formatPrice", () => {
 
   it("should return 0.00 GTQ for invalid prices", () => {
     expect(formatPrice("abc")).toBe("0.00 GTQ");
+  });
+});
+
+describe("getDiscount", () => {
+  it("should apply the percentage to the price", () => {
+    expect(getDiscount(200, 20)).toEqual({ finalPrice: 160, percent: 20 });
+    expect(getDiscount(195, 15)).toEqual({ finalPrice: 165.75, percent: 15 });
+  });
+
+  it("should return null when there is no valid discount", () => {
+    for (const value of [undefined, null, "", 0, -10, 100, "abc"]) {
+      expect(getDiscount(200, value)).toBeNull();
+    }
   });
 });

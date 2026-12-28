@@ -2,6 +2,8 @@ export interface IProductCard {
   active?: boolean;
   category?: string[];
   color?: string;
+  /** Discount percentage (0-99). Empty or 0 means no discount. */
+  discount?: number | null;
   featured?: boolean;
   gallery?: string[];
   img?: string;
@@ -19,6 +21,8 @@ export interface IProduct {
   color?: string;
 
   description?: string;
+  /** Discount percentage (0-99). Empty or 0 means no discount. */
+  discount?: number | null;
 
   featured?: boolean;
 
