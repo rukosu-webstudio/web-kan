@@ -21,13 +21,18 @@ describe("formatPrice", () => {
 });
 
 describe("getDiscount", () => {
-  it("should apply the percentage to the price", () => {
-    expect(getDiscount(200, 20)).toEqual({ finalPrice: 160, percent: 20 });
-    expect(getDiscount(195, 15)).toEqual({ finalPrice: 165.75, percent: 15 });
+  it("should calculate the percentage from the discount amount", () => {
+    expect(getDiscount(200, 40)).toEqual({ finalPrice: 160, percent: 20 });
+    expect(getDiscount(175, 16)).toEqual({ finalPrice: 159, percent: 9 });
   });
 
-  it("should return null when there is no valid discount", () => {
-    for (const value of [undefined, null, "", 0, -10, 100, "abc"]) {
+  it("should never show 0% or 100%", () => {
+    expect(getDiscount(200, 0.1)?.percent).toBe(1);
+    expect(getDiscount(200, 199.9)?.percent).toBe(99);
+  });
+
+  it("should return null when there is no valid discount amount", () => {
+    for (const value of [undefined, null, "", 0, -10, 200, 250, "abc"]) {
       expect(getDiscount(200, value)).toBeNull();
     }
   });

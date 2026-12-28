@@ -19,23 +19,26 @@ export function getCurrentPath(url: URL, level = 0) {
 }
 
 /**
- * Applies a percentage discount to a price.
- * Returns null when there is no valid discount (empty, 0 or out of range).
+ * Subtracts a discount amount from the price and calculates its percentage.
+ * Returns null when there is no valid discount (empty, 0 or not below price).
  */
 export function getDiscount(
   price: number | string,
-  discount?: number | string | null
+  discountAmount?: number | string | null
 ): { finalPrice: number; percent: number } | null {
   const numericPrice = Number(price);
-  const percent = Number(discount);
+  const amount = Number(discountAmount);
 
-  if (!(numericPrice > 0 && percent > 0 && percent < 100)) {
+  if (!(amount > 0 && amount < numericPrice)) {
     return null;
   }
 
+  // Keep the label meaningful: never "0% OFF" nor "100% OFF"
+  const percent = Math.round((amount / numericPrice) * 100);
+
   return {
-    finalPrice: Math.round(numericPrice * (100 - percent)) / 100,
-    percent,
+    finalPrice: Math.round((numericPrice - amount) * 100) / 100,
+    percent: Math.min(99, Math.max(1, percent)),
   };
 }
 

@@ -173,14 +173,13 @@ content:
         description: "Precio normal, sin descuento. Ej.  250"
         type: number
         required: true
-      - name: discount
-        label: Descuento (%)
-        description: "Solo el número, sin el signo %. Ej. 20 = 20% de descuento. Vacío o 0 = sin descuento"
+      - name: discountAmount
+        label: Descuento (Q)
+        description: "Cantidad en quetzales que se resta al precio; el % se calcula solo en la web. Ej. Precio 200 y aquí 40 = queda en 160 (20% OFF). Vacío o 0 = sin descuento"
         type: number
         required: false
         options:
           min: 0
-          max: 99
       - name: tag
         label: Etiqueta (Badge)
         type: string

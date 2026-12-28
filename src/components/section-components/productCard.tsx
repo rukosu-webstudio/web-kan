@@ -6,7 +6,7 @@ import type { IProductCard } from "@/types/pages-cms";
 export const ProductCard = ({
   name,
   price,
-  discount,
+  discountAmount,
   tag,
   img,
   gallery,
@@ -14,7 +14,7 @@ export const ProductCard = ({
   slug,
 }: IProductCard) => {
   const hoverImage = gallery && gallery.length > 0 ? gallery[0] : img;
-  const sale = getDiscount(price, discount);
+  const sale = getDiscount(price, discountAmount);
 
   return (
     <a
@@ -40,7 +40,7 @@ export const ProductCard = ({
             />
           )}
           {sale && (
-            <p className="absolute bottom-2 left-2 z-20 bg-black px-2 py-1 font-medium font-mozilla text-white text-xs">
+            <p className="absolute top-2 left-2 z-20 bg-black px-2 py-1 font-medium font-mozilla text-white text-xs">
               {sale.percent}% OFF
             </p>
           )}

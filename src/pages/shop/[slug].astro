@@ -22,7 +22,7 @@ if (!product) {
 // Image paths are already cleaned in the service
 const cover = product.img;
 const gallery = product.gallery || [];
-const sale = getDiscount(product.price, product.discount);
+const sale = getDiscount(product.price, product.discountAmount);
 const priceLabel = sale
   ? `${formatPrice(sale.finalPrice)} (-${sale.percent}%, antes ${formatPrice(product.price)})`
   : formatPrice(product.price);
@@ -46,7 +46,7 @@ const priceLabel = sale
             name={product.name}
             tag={product.tag}
             price={product.price}
-            discount={product.discount}
+            discountAmount={product.discountAmount}
           />
         </div>
 
@@ -67,7 +67,7 @@ const priceLabel = sale
                 name={product.name}
                 tag={product.tag}
                 price={product.price}
-                discount={product.discount}
+                discountAmount={product.discountAmount}
               />
               {product.color && (
                   <div class="w-full flex flex-col gap-1 uppercase">
