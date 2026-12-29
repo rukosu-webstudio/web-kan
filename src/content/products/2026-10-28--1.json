@@ -1,7 +1,8 @@
 {
   "name": "LICRA DE ENTRENAMIENTO ",
   "slug": "LICRA-02",
-  "price": 175,
+  "price": 195,
+  "discountAmount": 20,
   "tag": "GIMNASIO",
   "category": "Women",
   "color": "AZUL",
