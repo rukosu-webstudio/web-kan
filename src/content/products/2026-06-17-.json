@@ -1,7 +1,8 @@
 {
   "name": "PLAYERA OVERSIZE ",
   "slug": "PLA-01",
-  "price": 110,
+  "price": 126,
+  "discountAmount": 16,
   "tag": "GIMNASIO",
   "category": "Men",
   "color": "BLANCO",
