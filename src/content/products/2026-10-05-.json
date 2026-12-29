@@ -1,7 +1,8 @@
 {
   "name": "CALCETINES ESENCIALES",
   "slug": "CAL-04",
-  "price": 18,
+  "price": 20,
+  "discountAmount": 2,
   "tag": "ENTRENAMIENTO ",
   "category": "Women",
   "color": "BLANCO",
