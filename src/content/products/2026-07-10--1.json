@@ -1,7 +1,8 @@
 {
   "name": "CAMISETA DE ENTRENAMIENTO",
   "slug": "CAMI2",
-  "price": 110,
+  "price": 125,
+  "discountAmount": 15,
   "tag": "CARRERA",
   "category": "Men",
   "color": "NEGRO",
